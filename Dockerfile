@@ -6,6 +6,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ghostscript git cron \
     && rm -rf /var/lib/apt/lists/*
 
+# Apply upstream main's dependency lock on top of the base image, which can lag
+# behind main (for example fava 1.30.16 vs 1.31).
+COPY pyproject.toml uv.lock /project/
+RUN uv sync --locked --project /project
+
 COPY requirements.txt /tmp/requirements.txt
 
 # Upstream installs its dependencies into /opt/venv with uv and no longer ships pip.

@@ -76,7 +76,7 @@ jobs:
         run: |
           docker run --rm fava:ci fava --version
           docker run --rm fava:ci python -c "import fava, beancount, beanprice, smart_importer, tariochbctools, fava_dashboards"
-          docker run --rm fava:ci python -c "import nordigen, ibflex, thefuzz, yaml, requests, argcomplete"
+          docker run --rm fava:ci python -c "import nordigen, ibflex, thefuzz, yaml, requests, argcomplete, refried, alens, beancount_share"
 
           echo '2024-01-01 open Assets:Bank' > "$RUNNER_TEMP/smoke.beancount"
           docker run --detach --name fava --publish 5000:5000 --volume "$RUNNER_TEMP:/ledger:ro" \
