@@ -1,5 +1,5 @@
 # Upstream image, pinned to the digest of tarioch/fava:latest published on 2026-11-22.
-FROM tarioch/fava@sha256:b04ebdba33ce6aa64abadae667641233b39f7a667c183388c91b8d62a87f87b8
+FROM docker.io/tarioch/fava@sha256:b04ebdba33ce6aa64abadae667641233b39f7a667c183388c91b8d62a87f87b8
 
 # Extra runtime tools on top of the upstream image.
 RUN apt-get update \
