@@ -91,4 +91,6 @@ jobs:
 
       - name: Publish image
         if: github.event_name != 'pull_request'
-        run: docker push --all-tags ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: echo "$TAGS" | xargs -n1 docker push
