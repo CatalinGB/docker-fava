@@ -6,8 +6,8 @@ beancount-share==0.1.11
 beancount-refried==0.7.0
 nordigen==1.4.2
 thefuzz==0.22.1
-argcomplete==3.5.1
-pre-commit==4.3.0
+argcomplete==3.8.0
+pre-commit==4.7.0
 requests
 pyyaml
 
