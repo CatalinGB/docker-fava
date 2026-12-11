@@ -16,8 +16,8 @@ COPY requirements.txt /tmp/requirements.txt
 # Upstream installs its dependencies into /opt/venv with uv and no longer ships pip.
 RUN uv pip install --python /opt/venv/bin/python -r /tmp/requirements.txt
 
-# If any dependency installed ibflex from PyPI/git, replace it with the maintained fork.
-RUN uv pip install --python /opt/venv/bin/python --reinstall "git+https://github.com/agusalex/ibflex"
+# Upstream ibflex 1.2 already contains the Flex period/fd/td overrides that
+# previously required the agusalex fork, so no custom reinstall is needed.
 
 RUN touch /var/log/cron.log \
     && (crontab -l 2>/dev/null || true; echo "10 23 * * * /bin/bash /myData/cron.daily > /myData/cron.log 2>&1") | crontab -
