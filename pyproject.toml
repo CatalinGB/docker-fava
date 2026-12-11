@@ -1,0 +1,21 @@
+[project]
+name = "docker-fava"
+version = "0.0.0"
+description = "The python packages of the tarioch/fava Docker image"
+classifiers = [
+    "Private :: Do Not Upload"
+]
+requires-python = ">=3.14"
+dependencies = [
+    "beancount-reds-plugins",
+    "beanprice",
+    "fava",
+    "fava-dashboards",
+    "fava-nl2bql",
+    "smart-importer",
+    "tariochbctools",
+]
+
+[tool.uv]
+# only the dependencies are installed, this is not a package
+package = false

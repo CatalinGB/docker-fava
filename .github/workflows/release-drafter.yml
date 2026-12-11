@@ -1,15 +1,22 @@
+# Synced from https://github.com/tarioch/repo-sync/blob/main/config/workflows/release-drafter.yml
+# Do not edit here, the next sync overwrites it. Change it in repo-sync.
 name: Release Drafter
 
 on:
   push:
     branches:
-      - master
+      - main
+
+permissions: {}
 
 jobs:
   update_release_draft:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
-      - uses: release-drafter/release-drafter@v5.3.0
+      - uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7.10.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
