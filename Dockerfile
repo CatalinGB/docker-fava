@@ -18,6 +18,18 @@ RUN uv pip install --python /opt/venv/bin/python -r /tmp/requirements.txt
 
 # Upstream ibflex 1.2 already contains the Flex period/fd/td overrides that
 # previously required the agusalex fork, so no custom reinstall is needed.
+# ibflex is pinned to 1.3 in requirements.txt (fixes infinite polling on
+# HTTP errors); tarioch's lockfile still has 1.2.
+#
+# IBKR retired the gdcdyn host: its current documented Flex endpoints are
+# both on ndcdyn, but SendRequest responses still carry a <Url> pointing at
+# gdcdyn, which fails to resolve on some resolvers. Every ibflex release
+# prefers that <Url>, so force the documented ndcdyn STMT_URL instead.
+RUN CLIENT=$(python -c 'import ibflex.client; print(ibflex.client.__file__)') \
+    && sed -i 's/url=stmt_access\.Url or STMT_URL,/url=STMT_URL,/' "$CLIENT" \
+    && grep -q 'url=STMT_URL,' "$CLIENT" \
+    && ! grep -q 'stmt_access\.Url or' "$CLIENT" \
+    && grep -q "ndcdyn.interactivebrokers.com" "$CLIENT"
 
 RUN touch /var/log/cron.log \
     && (crontab -l 2>/dev/null || true; echo "10 23 * * * /bin/bash /myData/cron.daily > /myData/cron.log 2>&1") | crontab -

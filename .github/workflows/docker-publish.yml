@@ -79,6 +79,7 @@ jobs:
           docker run --rm fava:ci fava --version
           docker run --rm fava:ci python -c "import fava, beancount, beanprice, smart_importer, tariochbctools, fava_dashboards"
           docker run --rm fava:ci python -c "import nordigen, ibflex, thefuzz, yaml, requests, argcomplete, refried, alens, beancount_share"
+          docker run --rm fava:ci python -c "import ibflex, ibflex.client as c; assert ibflex.__version__ == '1.3', ibflex.__version__; src = open(c.__file__).read(); assert 'url=STMT_URL,' in src and 'stmt_access.Url or' not in src and 'ndcdyn.interactivebrokers.com' in src"
 
           echo '2024-01-01 open Assets:Bank' > "$RUNNER_TEMP/smoke.beancount"
           docker run --detach --name fava --publish 5000:5000 --volume "$RUNNER_TEMP:/ledger:ro" \
