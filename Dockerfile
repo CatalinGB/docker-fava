@@ -34,4 +34,10 @@ RUN CLIENT=$(python -c 'import ibflex.client; print(ibflex.client.__file__)') \
 RUN touch /var/log/cron.log \
     && (crontab -l 2>/dev/null || true; echo "10 23 * * * /bin/bash /myData/cron.daily > /myData/cron.log 2>&1") | crontab -
 
+# Strip -d/--debug/--profile from any fava invocation (e.g. via FAVA_OPTIONS
+# in the container template) so the production server is always used.
+COPY fava-wrapper.sh /opt/wrappers/fava
+RUN chmod 755 /opt/wrappers/fava
+ENV PATH="/opt/wrappers:/opt/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin"
+
 # The Fava port, entrypoint (tini) and default command are inherited from the upstream image.
